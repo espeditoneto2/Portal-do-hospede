@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal do Hóspede</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm host, calm and clear, like a printed welcome card left on the table
+   IDEA: a beach-house guidebook — one postcard per house, then pages you flip through
+   PICTURE: a flat illustrated coast at the top of each house (palms in Ceará, tower and sea in Oropesa)
+   COLOUR and TYPE: ocean teal dominant, sand support, coral accent; Sora titles, Inter text
+   LAYOUT: postcard band with scene, sticky section links, single readable column of cards, tips grid */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#0c1a1c);--ink:light-dark(#13292b,#e9f2f1);--soft:light-dark(#4b6466,#a9c0bf);
+--sea:light-dark(#0d7480,#38b2bd);--sand:light-dark(#f4ead6,#16292b);--card:light-dark(#ffffff,#132527);
+--line:light-dark(#e3dccb,#24393b);--coral:light-dark(#e8553a,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:24px;margin-bottom:10px}h3{font-size:17px}
+a{color:var(--sea)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+.hero{background:var(--sand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero p{color:var(--soft);font-size:17px;margin:12px 0 0}
+.kicker{font-weight:600;color:var(--coral);margin-bottom:8px}
+.scene{width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fact b{display:block;font-family:Sora,sans-serif;font-size:20px;white-space:nowrap}
+.fact span{font-size:13px;color:var(--soft)}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.links a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:999px;font-weight:500;font-size:14px}
+nav.links a:hover,nav.links a:focus-visible{background:var(--sand);outline:none}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 16px}
+ul,ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.note{background:var(--sand);border-radius:12px;padding:12px 14px;margin-top:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:6px}
+.tip{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.tip small{display:block;color:var(--coral);font-weight:600;margin-bottom:4px}
+.tip p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.tel{font-family:Sora,sans-serif;font-size:20px;white-space:nowrap}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.choose a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.choose a:hover,.choose a:focus-visible{border-color:var(--sea);outline:none}
+.choose div{padding:16px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:16px}
+.lang button{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sea);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--coral)}
+footer{color:var(--soft);font-size:14px;text-align:center}
+.view{display:none}.view.on{display:block}
+body:not(.en) [data-l=en]{display:none!important}.en [data-l=es]{display:none!important}
+html{scroll-padding-top:64px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:pulse 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pulse{50%{transform:scale(1.06)}}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3dc"/><stop offset="1" stop-color="#d9f3f1"/></linearGradient>
+<linearGradient id="skyO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa7e0"/><stop offset="1" stop-color="#e3f1fb"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d7480"/><stop offset="1" stop-color="#14a3ae"/></linearGradient>
+<g id="palm"><path d="M0 0 C6 -40 4 -80 14 -120" stroke="#6b4a2b" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g fill="#1f8a4c"><path d="M14 -120 q-40 -8 -62 14 q30 -26 62 -14z"/><path d="M14 -120 q40 -10 64 12 q-32 -24 -64 -12z"/><path d="M14 -120 q-18 -34 -48 -38 q36 10 48 38z"/><path d="M14 -120 q22 -32 54 -32 q-38 8 -54 32z"/><path d="M14 -120 q-4 30 -26 52 q14 -28 26 -52z"/></g></g>
+</defs>
+</svg>
+
+<!-- Escolha da casa -->
+<div class="view" id="v-home">
+<div class="band" style="background:var(--sand)"><div class="wrap">
+<div class="kicker">Viva Lá Vida</div>
+<h1>Portal do Hóspede</h1>
+<p style="color:var(--soft);font-size:17px">Tudo o que você precisa para a sua estadia, num só lugar. Escolha a sua casa.</p>
+<div class="choose">
+<a href="#beach-park"><svg class="scene" viewBox="0 0 320 200" role="img" aria-label="Praia com coqueiros"><use href="#sceneB"/></svg><div><h3>Casa 7 quartos – Beach Park</h3><span style="color:var(--soft)">Porto das Dunas, Aquiraz (CE)</span></div></a>
+<a href="#oropesa"><svg class="scene" viewBox="0 0 320 200" role="img" aria-label="Mar Mediterrâneo com torre"><use href="#sceneO"/></svg><div><h3>Sea View – Marina d'Or</h3><span style="color:var(--soft)">Oropesa del Mar (España)</span></div></a>
+</div></div></div>
+</div>
+
+<!-- CASA BEACH PARK -->
+<div class="view" id="v-beach-park">
+<header class="band hero">
+<div>
+<div class="kicker">Bem-vindos!</div>
+<h1>Casa 7 quartos, piscina e vista mar</h1>
+<p>Porto das Dunas, Aquiraz – CE. Que bom ter vocês aqui. Guarde este link: ele tem tudo da estadia.</p>
+<div class="facts">
+<div class="fact"><b>14:00</b><span>check-in</span></div>
+<div class="fact"><b>11:00</b><span>check-out</span></div>
+<div class="fact"><b>QR na sala</b><span>Wi-Fi</span></div>
+</div>
+</div>
+<svg class="scene" viewBox="0 0 320 200" role="img" aria-label="Ilustração de praia com coqueiros e sol"><g id="sceneB">
+<rect width="320" height="200" fill="url(#skyB)"/>
+<circle class="sun" cx="245" cy="58" r="26" fill="#ffc94a"/>
+<path d="M0 118 Q80 108 160 116 T320 112 V200 H0z" fill="url(#sea)"/>
+<path d="M0 132 Q60 126 120 132 T240 130 T320 132" stroke="#bfeff2" stroke-width="2" fill="none" opacity=".7"/>
+<path d="M0 158 Q120 140 320 150 V200 H0z" fill="#f2dfb6"/>
+<path d="M0 172 Q140 158 320 170 V200 H0z" fill="#e8cf9c"/>
+<use href="#palm" transform="translate(48 178)"/><use href="#palm" transform="translate(86 184) scale(.75)"/>
+<rect x="196" y="148" width="58" height="26" rx="3" fill="#fff"/><path d="M190 150 L225 130 L260 150z" fill="#e8553a"/><rect x="218" y="158" width="12" height="16" fill="#0d7480"/>
+</g></svg>
+</header>
+<nav class="links" aria-label="Seções">
+<a href="#beach-park" data-go="b-chegada">Chegada</a><a href="#beach-park" data-go="b-casa">A casa</a><a href="#beach-park" data-go="b-regras">Regras</a><a href="#beach-park" data-go="b-saida">Saída</a><a href="#beach-park" data-go="b-dicas">Dicas da região</a><a href="#beach-park" data-go="b-ajuda">Ajuda</a>
+</nav>
+<main class="band"><div class="wrap">
+<section class="card" id="b-chegada"><h2>Chegada e chaves</h2>
+<p>As chaves são entregues em mãos pelo caseiro. Combine o horário de chegada com a gente pelo chat do Airbnb, de preferência na véspera.</p>
+<p><b>Endereço:</b> Av. Camurupim, 59 – Porto das Dunas, Aquiraz – CE. <a href="https://www.google.com/maps/search/?api=1&query=Av.+Camurupim+59+Porto+das+Dunas+Aquiraz">Abrir no mapa</a></p>
+<div class="note">Na entrada, fotografamos o medidor de energia e enviamos a foto para vocês. Na saída fazemos o mesmo.</div>
+</section>
+<section class="card" id="b-casa"><h2>A casa</h2>
+<ul>
+<li><b>Wi-Fi:</b> nome e senha no cartão com QR code na sala. É só apontar a câmera do celular.</li>
+<li>7 quartos com ar-condicionado (5 na casa e 2 no chalé), 10 camas e 4 banheiros.</li>
+<li>Roupa de cama e toalhas incluídas. Itens de praia: cadeiras, guarda-sol e toalhas.</li>
+<li>Piscina privativa, quintal, churrasqueira com utensílios e chuveirão externo.</li>
+<li>Cozinha completa e carregador para carro elétrico.</li>
+</ul>
+<h3 style="margin-top:14px">Energia</h3>
+<p>É cobrado apenas o consumo real da estadia, a R$ 1,50 por kWh, com base nas fotos do medidor na entrada e na saída. Dica: desligar os ares-condicionados ao sair da casa ajuda muito.</p>
+</section>
+<section class="card" id="b-regras"><h2>Regras da casa</h2>
+<ul>
+<li><b>Número de hóspedes:</b> informe na reserva todos os adultos que vão se hospedar ou passar o dia, incluindo visitantes. Se o grupo aumentar, avise que ajustamos a reserva.</li>
+<li><b>Eventos e festas:</b> permitidos mediante consulta prévia. Conte o tipo de evento e o número de convidados que informamos as condições.</li>
+<li><b>Pets:</b> até 2, com aviso na reserva.</li>
+<li>Respeite os vizinhos com o som, especialmente à noite.</li>
+<li>Por segurança, crianças na piscina sempre com um adulto.</li>
+</ul>
+</section>
+<section class="card" id="b-saida"><h2>Saída</h2>
+<p>Check-out até as <b>11:00</b>. Não precisa lavar louça nem toalhas.</p>
+<ol><li>Desligue os ares-condicionados, luzes e ventiladores.</li><li>Deixe o lixo no local indicado.</li><li>Feche portas e janelas.</li><li>Entregue as chaves ao caseiro, no horário combinado.</li></ol>
+<p>Precisa sair mais tarde? Pergunte pelo chat: se o calendário permitir, liberamos.</p>
+</section>
+<section class="card" id="b-dicas"><h2>Dicas da região</h2>
+<div class="tips">
+<div class="tip"><small>Ao lado</small><h3>Beach Park</h3><p>Um dos maiores parques aquáticos do Brasil, a poucos minutos da casa. Compre o ingresso antes pelo site para pagar menos.</p></div>
+<div class="tip"><small>A pé</small><h3>Praia de Porto das Dunas</h3><p>Cerca de 10 minutos a pé. Mar calmo na maré baixa e barracas com petiscos e água de coco.</p></div>
+<div class="tip"><small>Aquiraz</small><h3>Prainha e Centro das Rendeiras</h3><p>Praia tranquila e o centro de artesanato com a famosa renda de bilro do Ceará.</p></div>
+<div class="tip"><small>Aquiraz</small><h3>Praia do Iguape</h3><p>Dunas e jangadas. Bom para passeio de buggy e fim de tarde.</p></div>
+<div class="tip"><small>Fortaleza</small><h3>Beira-Mar e feirinha</h3><p>Calçadão para caminhar e, à noite, a feira de artesanato da Beira-Mar. Cerca de 40 min de carro.</p></div>
+<div class="tip"><small>Fortaleza</small><h3>Praia do Futuro</h3><p>As barracas grandes de Fortaleza, com caranguejo e peixe frito. Ótima às quintas à noite, dia do caranguejo.</p></div>
+<div class="tip"><small>Fortaleza</small><h3>Mercado Central</h3><p>Castanha, cachaça, rendas e lembranças do Ceará num só lugar.</p></div>
+<div class="tip"><small>Fortaleza</small><h3>Dragão do Mar</h3><p>Centro cultural com bares, música ao vivo e o Museu da Cultura Cearense.</p></div>
+<div class="tip"><small>Passeio de um dia</small><h3>Cumbuco</h3><p>Dunas, lagoas, buggy e kitesurf, no litoral oeste de Fortaleza.</p></div>
+</div>
+</section>
+<section class="card" id="b-ajuda"><h2>Precisa de ajuda?</h2>
+<p>Fale com a gente pelo <b>chat do Airbnb</b>. Respondemos rápido.</p>
+<p>Emergências no Brasil: polícia <span class="tel">190</span>, SAMU <span class="tel">192</span>, bombeiros <span class="tel">193</span>.</p>
+</section>
+<p><a href="#home">← Outras casas</a></p>
+</div></main>
+</div>
+
+<!-- OROPESA -->
+<div class="view" id="v-oropesa">
+<header class="band hero">
+<div>
+<div class="kicker"><span data-l="es">¡Bienvenidos!</span><span data-l="en">Welcome!</span></div>
+<h1><span data-l="es">Vistas al mar y piscina junto a Marina d'Or</span><span data-l="en">Sea view & pool near Marina d'Or</span></h1>
+<p><span data-l="es">Oropesa del Mar, Castellón. Guarda este enlace: aquí está todo lo de tu estancia.</span><span data-l="en">Oropesa del Mar, Castellón. Keep this link: everything about your stay is here.</span></p>
+<div class="facts">
+<div class="fact"><b>15:00</b><span>check-in</span></div>
+<div class="fact"><b>11:00</b><span>check-out</span></div>
+<div class="fact"><b><span data-l="es">Nevera</span><span data-l="en">Fridge</span></b><span>Wi-Fi</span></div>
+</div>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="b-es" aria-pressed="true">Español</button><button type="button" id="b-en" aria-pressed="false">English</button></div>
+</div>
+<svg class="scene" viewBox="0 0 320 200" role="img" aria-label="Mediterranean coast with a watchtower"><g id="sceneO">
+<rect width="320" height="200" fill="url(#skyO)"/>
+<circle class="sun" cx="70" cy="56" r="24" fill="#ffd466"/>
+<path d="M0 120 H320 V200 H0z" fill="url(#sea)"/>
+<path d="M0 136 Q80 130 160 136 T320 134" stroke="#cdeefc" stroke-width="2" fill="none" opacity=".7"/>
+<path d="M190 120 Q240 92 320 96 V200 H170z" fill="#c9a77a"/>
+<rect x="250" y="66" width="26" height="40" fill="#e9dcc3"/><path d="M247 66 h32 v-6 h-5 v4 h-5 v-4 h-6 v4 h-5 v-4 h-5z" fill="#e9dcc3"/><rect x="259" y="82" width="8" height="12" rx="4" fill="#8a6a45"/>
+<path d="M0 166 Q120 150 230 162 T320 160 V200 H0z" fill="#f3e2c0"/>
+<rect x="40" y="128" width="22" height="34" fill="#fff"/><rect x="66" y="118" width="24" height="44" fill="#f7f7f2"/><g fill="#5aa7e0"><rect x="45" y="134" width="5" height="5"/><rect x="53" y="134" width="5" height="5"/><rect x="71" y="124" width="5" height="5"/><rect x="80" y="124" width="5" height="5"/><rect x="71" y="134" width="5" height="5"/><rect x="80" y="134" width="5" height="5"/></g>
+</g></svg>
+</header>
+<nav class="links" aria-label="Secciones">
+<a href="#oropesa" data-go="o-llegada"><span data-l="es">Llegada</span><span data-l="en">Arrival</span></a><a href="#oropesa" data-go="o-piso"><span data-l="es">El piso</span><span data-l="en">The flat</span></a><a href="#oropesa" data-go="o-normas"><span data-l="es">Normas</span><span data-l="en">Rules</span></a><a href="#oropesa" data-go="o-salida"><span data-l="es">Salida</span><span data-l="en">Check-out</span></a><a href="#oropesa" data-go="o-planes"><span data-l="es">Qué hacer</span><span data-l="en">Things to do</span></a><a href="#oropesa" data-go="o-ayuda"><span data-l="es">Ayuda</span><span data-l="en">Help</span></a>
+</nav>
+<main class="band"><div class="wrap">
+<section class="card" id="o-llegada"><h2><span data-l="es">Llegada y llaves</span><span data-l="en">Arrival and keys</span></h2>
+<p data-l="es">Las llaves se entregan en mano. Acordamos contigo la hora de llegada por el chat de Airbnb, mejor el día antes. La dirección exacta está en tu reserva de Airbnb.</p>
+<p data-l="en">Keys are handed over in person. We agree the arrival time with you in the Airbnb chat, ideally the day before. The exact address is in your Airbnb booking.</p>
+<div class="note"><b data-l="es">Registro obligatorio:</b><b data-l="en">Mandatory registration:</b> <span data-l="es">la ley española obliga a registrar a todos los huéspedes mayores de 14 años ante el Ministerio del Interior. Antes de llegar te pediremos nombre, documento y fecha de nacimiento de cada huésped.</span><span data-l="en">Spanish law requires every guest aged 14+ to be registered with the Ministry of the Interior. Before arrival we will ask for each guest's name, ID document and date of birth.</span></div>
+</section>
+<section class="card" id="o-piso"><h2><span data-l="es">El piso</span><span data-l="en">The flat</span></h2>
+<ul data-l="es">
+<li><b>Wi-Fi:</b> nombre y contraseña en el imán de la nevera.</li>
+<li>2 dormitorios, 3 camas con colchones nuevos y 1 baño con bañera.</li>
+<li>Aire acondicionado, cocina equipada, lavadora, plancha y secador de pelo.</li>
+<li>Piscina comunitaria, ducha exterior y parking gratuito en el edificio.</li>
+</ul>
+<ul data-l="en">
+<li><b>Wi-Fi:</b> network name and password on the fridge magnet.</li>
+<li>2 bedrooms, 3 beds with brand-new mattresses and 1 bathroom with bathtub.</li>
+<li>Air conditioning, equipped kitchen, washing machine, iron and hair dryer.</li>
+<li>Shared pool, outdoor shower and free parking in the building.</li>
+</ul>
+<div class="note"><b data-l="es">Trae ropa de cama y toallas:</b><b data-l="en">Bring bed linen and towels:</b> <span data-l="es">no están incluidas.</span><span data-l="en">they are not included.</span></div>
+</section>
+<section class="card" id="o-normas"><h2><span data-l="es">Normas</span><span data-l="en">House rules</span></h2>
+<ul data-l="es"><li>Solo pueden alojarse las personas incluidas en la reserva.</li><li>Silencio en las zonas comunes por la noche: es un edificio residencial.</li><li>Respeta las normas y horarios de la piscina comunitaria.</li></ul>
+<ul data-l="en"><li>Only the guests on the booking may stay.</li><li>Keep noise down in shared areas at night: it is a residential building.</li><li>Follow the shared pool's rules and opening hours.</li></ul>
+</section>
+<section class="card" id="o-salida"><h2><span data-l="es">Salida</span><span data-l="en">Check-out</span></h2>
+<p data-l="es">Salida hasta las <b>11:00</b>. No hace falta fregar.</p><p data-l="en">Check-out by <b>11:00</b>. No need to do the dishes.</p>
+<ol data-l="es"><li>Apaga el aire acondicionado y las luces.</li><li>Tira la basura en los contenedores de la calle.</li><li>Cierra ventanas y puerta.</li><li>Entrega las llaves a la hora acordada.</li></ol>
+<ol data-l="en"><li>Switch off the air conditioning and lights.</li><li>Take the rubbish to the street bins.</li><li>Close windows and the door.</li><li>Hand back the keys at the agreed time.</li></ol>
+</section>
+<section class="card" id="o-planes"><h2><span data-l="es">Qué hacer</span><span data-l="en">Things to do</span></h2>
+<div class="tips">
+<div class="tip"><small data-l="es">A 5 min a pie</small><small data-l="en">5 min walk</small><h3><span data-l="es">Jardines de Marina d'Or</span><span data-l="en">Marina d'Or Gardens</span></h3><p data-l="es">Paseo con fuentes y zonas verdes junto al piso.</p><p data-l="en">Fountains and green areas right by the flat.</p></div>
+<div class="tip"><small data-l="es">A 10 min a pie</small><small data-l="en">10 min walk</small><h3><span data-l="es">Playa de les Amplàries</span><span data-l="en">Les Amplàries beach</span></h3><p data-l="es">Playa amplia de arena fina y paseo marítimo.</p><p data-l="en">Wide fine-sand beach with a seafront promenade.</p></div>
+<div class="tip"><small>Oropesa</small><h3><span data-l="es">Playa de la Concha y Torre del Rey</span><span data-l="en">La Concha beach and Torre del Rey</span></h3><p data-l="es">La bahía del pueblo y su torre de vigía del siglo XVI.</p><p data-l="en">The town's bay and its 16th-century watchtower.</p></div>
+<div class="tip"><small data-l="es">Bici o a pie</small><small data-l="en">Bike or walk</small><h3>Vía Verde del Mar</h3><p data-l="es">Antigua vía de tren junto al mar entre Oropesa y Benicàssim, con calas por el camino.</p><p data-l="en">Old seaside railway path between Oropesa and Benicàssim, with coves along the way.</p></div>
+<div class="tip"><small data-l="es">Excursión</small><small data-l="en">Day trip</small><h3>Peñíscola</h3><p data-l="es">Casco antiguo amurallado y el castillo del Papa Luna, junto al mar.</p><p data-l="en">Walled old town and Pope Luna's castle by the sea.</p></div>
+<div class="tip"><small data-l="es">Excursión</small><small data-l="en">Day trip</small><h3>Desert de les Palmes</h3><p data-l="es">Parque natural con miradores sobre la costa, ideal para senderismo.</p><p data-l="en">Natural park with coastal viewpoints, great for hiking.</p></div>
+<div class="tip"><small data-l="es">Ciudad</small><small data-l="en">City</small><h3>Castellón y Valencia</h3><p data-l="es">Castellón está cerca para compras y mercado; Valencia, a cerca de 1 hora.</p><p data-l="en">Castellón is close for shopping and the market; Valencia is about 1 hour away.</p></div>
+</div>
+</section>
+<section class="card" id="o-ayuda"><h2><span data-l="es">¿Necesitas ayuda?</span><span data-l="en">Need help?</span></h2>
+<p data-l="es">Escríbenos por el <b>chat de Airbnb</b>. Respondemos rápido.</p><p data-l="en">Message us in the <b>Airbnb chat</b>. We reply quickly.</p>
+<p><span data-l="es">Emergencias en España:</span><span data-l="en">Emergencies in Spain:</span> <span class="tel">112</span></p>
+</section>
+<p><a href="#home">← <span data-l="es">Otras casas</span><span data-l="en">Other homes</span></a></p>
+</div></main>
+</div>
+
+<footer class="band">Viva Lá Vida · <span id="yr"></span></footer>
+
+<script>
+{
+const views={home:'v-home','beach-park':'v-beach-park',oropesa:'v-oropesa'};
+function show(){
+  const h=(location.hash||'#home').slice(1);
+  const id=views[h]||'v-home';
+  for(const v of document.querySelectorAll('.view'))v.classList.toggle('on',v.id===id);
+  document.documentElement.lang=id==='v-oropesa'?(document.body.classList.contains('en')?'en':'es'):'pt-BR';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+for(const a of document.querySelectorAll('[data-go]')){
+  a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+}
+const es=document.getElementById('b-es'),en=document.getElementById('b-en');
+function setLang(l){
+  document.body.classList.toggle('en',l==='en');
+  es.setAttribute('aria-pressed',l==='es');en.setAttribute('aria-pressed',l==='en');
+  try{localStorage.setItem('vlv-lang',l)}catch(_){}
+  if(location.hash==='#oropesa')document.documentElement.lang=l;
+}
+es.addEventListener('click',()=>setLang('es'));en.addEventListener('click',()=>setLang('en'));
+let saved='es';try{saved=localStorage.getItem('vlv-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(_){}
+setLang(saved);
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
